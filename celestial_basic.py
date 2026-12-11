@@ -102,7 +102,7 @@ async def main():
     
     try:
         r = requests.get(
-            url="https://apip.cc/json"
+            url="https://ipapi.is/json"
         )
         # print(r)
         location = r.json()
@@ -121,7 +121,7 @@ async def main():
             print(f"Cached data was not found, exiting!")
             await exit()
                    
-    city = astral.LocationInfo(location["Capital"], location['CountryName'], location['TimeZone'], location['Latitude'], location["Longitude"])
+        city = astral.LocationInfo(location["city"], location['country'], location['timezone'], location['lat'], location["lon"])
     
     signal.signal(signal.SIGINT, sigint_handler)
     os.system("cls")
@@ -147,7 +147,7 @@ async def main():
         nsss = " "*(30-len(nss))
         pre = str(datetime.datetime.fromtimestamp(sunrise, tz=city.tzinfo))
         tz = pre[len(pre)-6:len(pre)]
-        rg = f"[{location["Capital"]}]"
+        rg = f"[{location["city"]}]"
         rgs = " "*(23-len(rg))
         dtsr = pre[0:-6]
         dtss = str(datetime.datetime.fromtimestamp(sunset, tz=city.tzinfo))[0:-6]
