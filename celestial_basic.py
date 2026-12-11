@@ -121,7 +121,7 @@ async def main():
             print(f"Cached data was not found, exiting!")
             await exit()
                    
-        city = astral.LocationInfo(location["city"], location['country'], location['timezone'], location['lat'], location["lon"])
+    city = astral.LocationInfo(location["city"], location['country'], location['timezone'], location['lat'], location["lon"])
     
     signal.signal(signal.SIGINT, sigint_handler)
     os.system("cls")
